@@ -1,0 +1,146 @@
+@import 'tailwindcss';
+@import '../../vendor/livewire/flux/dist/flux.css';
+/* @import 'https://fonts.bunny.net/css?family=aclonica:400|actor:400'; */
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../vendor/livewire/flux-pro/stubs/**/*.blade.php';
+@source '../../vendor/livewire/flux/stubs/**/*.blade.php';
+
+@source '../views';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-zinc-50: #fafafa;
+    --color-zinc-100: #f5f5f5;
+    --color-zinc-200: #e5e5e5;
+    --color-zinc-300: #d4d4d4;
+    --color-zinc-400: #a3a3a3;
+    --color-zinc-500: #737373;
+    --color-zinc-600: #525252;
+    --color-zinc-700: #404040;
+    --color-zinc-800: #262626;
+    --color-zinc-900: #171717;
+    --color-zinc-950: #0a0a0a;
+
+    --color-accent: var(--color-neutral-800);
+    --color-accent-content: var(--color-neutral-800);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-white);
+        --color-accent-content: var(--color-white);
+        --color-accent-foreground: var(--color-neutral-800);
+    }
+}
+
+@layer base {
+
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--color-gray-200, currentColor);
+    }
+}
+*/
+
+/* Re-assign Flux's gray of choice... */
+@theme {
+    --color-zinc-50: var(--color-gray-50);
+    --color-zinc-100: var(--color-gray-100);
+    --color-zinc-200: var(--color-gray-200);
+    --color-zinc-300: var(--color-gray-300);
+    --color-zinc-400: var(--color-gray-400);
+    --color-zinc-500: var(--color-gray-500);
+    --color-zinc-600: var(--color-gray-600);
+    --color-zinc-700: var(--color-gray-700);
+    --color-zinc-800: var(--color-gray-800);
+    --color-zinc-900: var(--color-gray-900);
+    --color-zinc-950: var(--color-gray-950);
+
+    /* Warna Utama FuNusantara */
+    --color-fu-navy: #002D54;
+    --color-fu-gold: #D4AF37;
+
+    /* Warna Aksen Kuliner (Appetizing) */
+    --color-fu-terracotta: #E2725B; /* Merangsang nafsu makan */
+    --color-fu-sage: #8A9A5B;       /* Representasi IKN Forest City */
+
+    /* Warna Netral untuk Menu */
+    --color-fu-bg: #FDFDFD;
+    --color-fu-muted: #64748b;
+
+    /* Shadow Khas v4 */
+    --shadow-menu: 0 10px 15px -3px rgba(0, 45, 84, 0.1);
+}
+
+@theme {
+    --color-accent: var(--color-fu-navy);
+    --color-accent-content: var(--color-fu-navy);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-fu-navy);
+        --color-accent-content: var(--color-teal-400);
+        --color-accent-foreground: var(--color-white);
+    }
+}
+
+[data-flux-field]:not(ui-radio, ui-checkbox) {
+    @apply grid gap-2;
+}
+
+[data-flux-label] {
+    @apply  mb-0! leading-tight!;
+}
+
+input:focus[data-flux-control],
+textarea:focus[data-flux-control],
+select:focus[data-flux-control] {
+    @apply outline-hidden ring-2 ring-accent ring-offset-2 ring-offset-accent-foreground;
+}
+
+/* \[:where(&)\]:size-4 {
+    @apply size-4;
+} */
+
+@layer utilities {
+    .container { width: 100%; margin-inline: auto; padding-inline: 1.5rem; }
+    @media (width >= 40rem) { .container { max-width: 40rem; } }
+    @media (width >= 48rem) { .container { max-width: 48rem; } }
+    @media (width >= 64rem) { .container { max-width: 64rem; } }
+    @media (width >= 80rem) { .container { max-width: 80rem; } }
+    .text-balance { text-wrap: balance; }
+}
+
+button:not(:active) {
+    @apply cursor-pointer;
+}
+
+.font-aclonica {
+    font-family: 'Aclonica', sans-serif;
+}
+
+/* DEFAULT (selain success & danger) */
+/* [data-flux-toast-dialog] > div {
+    @apply bg-gray-500;
+} */
+
+/* SUCCESS */
+[data-flux-toast-dialog][data-variant="success"] > div {
+    @apply bg-green-200/50;
+}
+
+/* DANGER */
+[data-flux-toast-dialog][data-variant="danger"] > div {
+    @apply bg-red-200/50;
+}
